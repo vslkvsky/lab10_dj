@@ -1,0 +1,27 @@
+services:
+  django:
+    build: .
+    volumes:
+      - ./django_site:/django_site  # синхронізуємо локальні файли з контейнером
+    depends_on:
+      - postgres
+    environment:
+      - DATABASE_HOST=postgres
+      - DATABASE_NAME=university
+      - DATABASE_USER=labuser
+      - DATABASE_PASSWORD=labpass
+    ports:
+      - "8000:8000"
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: labuser
+      POSTGRES_PASSWORD: labpass
+      POSTGRES_DB: university
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+
+volumes:
+  pgdata:
